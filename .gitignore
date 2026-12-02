@@ -1,0 +1,16 @@
+# Dependencias y artefactos (cada submodule gestiona los suyos)
+node_modules/
+dist/
+build/
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# SO / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

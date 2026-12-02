@@ -1,0 +1,8 @@
+[submodule "front"]
+	path = front
+	url = https://github.com/urea2027-maker/urea-front.git
+	branch = main
+[submodule "back"]
+	path = back
+	url = https://github.com/urea2027-maker/urea-back.git
+	branch = main
