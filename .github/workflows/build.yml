@@ -25,18 +25,18 @@ jobs:
         working-directory: front
         run: npm run build
 
-  # TODO: completar cuando se defina la tecnología de urea-back.
-  # build-back:
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v7
-  #       with:
-  #         submodules: recursive
-  #     # Ejemplo Node:
-  #     # - uses: actions/setup-node@v7
-  #     #   with:
-  #     #     node-version: 22
-  #     # - run: npm ci && npm run build
-  #     #   working-directory: back
-  #     # Ejemplo Java: actions/setup-java + `mvn -B package` / `./gradlew build`
-  #     # Ejemplo Go:   actions/setup-go   + `go build ./...`
+  build-back:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: back/go.mod
+          cache-dependency-path: back/go.sum
+      - name: Probar y compilar back
+        working-directory: back
+        run: |
+          go test -p 2 ./cmd/... ./internal/...
+          go build -p 2 ./cmd/... ./internal/...

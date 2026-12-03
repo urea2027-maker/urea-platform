@@ -5,7 +5,7 @@ Repositorio paraguas de la plataforma Urea. Es el **único punto de entrada** pa
 | Carpeta  | Repo original                                                    | Tecnología                                   |
 | -------- | ---------------------------------------------------------------- | -------------------------------------------- |
 | `front/` | [urea-front](https://github.com/urea2027-maker/urea-front)       | React 19 + Vite + TypeScript + Capacitor (Node >= 22) |
-| `back/`  | [urea-back](https://github.com/urea2027-maker/urea-back)         | Por definir                                  |
+| `back/`  | [urea-back](https://github.com/urea2027-maker/urea-back)         | Go + AWS Lambda, API Gateway HTTP, DynamoDB, Cognito y S3 |
 
 Cada carpeta es un **git submodule**: los repos originales siguen existiendo y recibiendo push de forma independiente. Este repo solo fija **qué commit de cada uno forma una versión compatible**.
 
@@ -60,6 +60,7 @@ Tras `git clone --recurse-submodules` o `git submodule update`, cada submodule q
 
 ## CI
 
-`.github/workflows/build.yml` compila el front con Node 22 en cada push y pull request a `main`. El job del back está comentado, listo para completar.
+`.github/workflows/build.yml` compila el front y prueba/compila el back en cada push y pull request a `main`.
+El despliegue del back es manual desde su workflow `Deploy`; no se crean recursos AWS con un push.
 
-Más detalle en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Más detalle en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) y en el [runbook del back](back/docs/runbook.md).

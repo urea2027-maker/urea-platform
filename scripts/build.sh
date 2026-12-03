@@ -14,7 +14,7 @@ build_back() {
   elif [ -f "$dir/build.gradle" ] || [ -f "$dir/build.gradle.kts" ]; then
     (cd "$dir" && ./gradlew build)
   elif [ -f "$dir/go.mod" ]; then
-    (cd "$dir" && go build ./...)
+    (cd "$dir" && go build ./cmd/... ./internal/...)
   elif [ -f "$dir/Cargo.toml" ]; then
     (cd "$dir" && cargo build)
   else

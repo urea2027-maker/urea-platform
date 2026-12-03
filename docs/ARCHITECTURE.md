@@ -5,7 +5,7 @@
 ```
 urea-platform/
 ├── front/                 → submodule → urea-front
-├── back/                  → submodule → urea-back
+├── back/                  → submodule → urea-back (Go, Lambda, DynamoDB)
 ├── scripts/
 │   ├── sync.sh            # pull de ambos submodules a su rama main
 │   ├── build.sh           # compila back y luego front
@@ -40,8 +40,19 @@ Submodules es la única opción que cumple a la vez «sin migrar historial» y �
 
 ## Contratos front/back
 
-_Pendiente._ Cuando se defina el backend, documentar aquí:
+- `back/api/openapi.yaml` es la fuente del contrato REST; Go genera tipos y handlers desde ese
+  archivo. El contrato de diseño del front está en `front/specs/005-backend-contract/`.
+- El front configura la URL con `VITE_API_URL`. El backend verifica tokens Cognito y obtiene de
+  ellos usuario, rol y empresa; el cliente no manda la empresa para escoger un tenant.
+- DynamoDB bajo demanda implementa `store.Store`; las reglas de negocio viven en `internal/service`
+  y las pruebas de contrato permiten añadir otro adaptador relacional cuando el producto lo necesite.
+- En una tabla, `pk = C#<company>` aísla datos de flota; `sk` distingue conductores, vehículos,
+  viajes y órdenes. Telemetría usa `TEL#<company>#<driver>` y TTL de 7 días. El índice local `lsi1`
+  consulta órdenes por conductor. Cambios de claves deben conservar los patrones de acceso y las
+  pruebas de drift entre Go y CDK.
+- La infraestructura CDK aplica concurrencia Lambda por defecto de 5, throttling de API, límites
+  de capacidad DynamoDB, IAM de mínimo privilegio, bucket S3 privado, recuperación a punto en el
+  tiempo, alarmas y presupuesto de alerta. El budget no es un tope de gasto. El runbook está en
+  `back/docs/runbook.md`.
 
-- API (REST/GraphQL/otros), base URL por entorno y esquema (p. ej. OpenAPI).
-- Autenticación y manejo de errores.
-- Versión mínima compatible de cada lado (el SHA fijado en el paraguas es la fuente de verdad).
+El SHA que fija el paraguas es la versión compatible del front/back; cada submodule conserva su CI.
