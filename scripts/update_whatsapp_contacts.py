@@ -88,9 +88,12 @@ def main():
 
     args = parse_args()
     session = boto3.Session(region_name="us-east-1")
-    account = session.client("sts").get_caller_identity()["Account"]
+    identity = session.client("sts").get_caller_identity()
+    account = identity["Account"]
     if account != args.expected_account:
         raise RuntimeError(f"Wrong AWS account: expected {args.expected_account}, got {account}")
+    if identity["Arn"].endswith(":root"):
+        raise RuntimeError("Refusing to write as the AWS root user; switch CloudShell to a scoped IAM role")
 
     cognito = session.client("cognito-idp")
     ddb = session.resource("dynamodb")
